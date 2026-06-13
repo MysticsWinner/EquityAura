@@ -1,24 +1,33 @@
-//
-//  ContentView.swift
-//  EquityAura
-//
-//  Created by Tanmay Kataria on 13/06/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @EnvironmentObject private var tabRouter: TabRouter
 
-#Preview {
-    ContentView()
+    var body: some View {
+        TabView(selection: $tabRouter.selectedTab) {
+            NavigationStack(path: $tabRouter.dashboardPath) {
+                DashboardView()
+            }
+            .tabItem {
+                Label(TabRouter.Tab.dashboard.title, systemImage: TabRouter.Tab.dashboard.icon)
+            }
+            .tag(TabRouter.Tab.dashboard)
+
+            NavigationStack(path: $tabRouter.portfolioPath) {
+                PortfolioView()
+            }
+            .tabItem {
+                Label(TabRouter.Tab.portfolio.title, systemImage: TabRouter.Tab.portfolio.icon)
+            }
+            .tag(TabRouter.Tab.portfolio)
+
+            NavigationStack(path: $tabRouter.settingsPath) {
+                SettingsView()
+            }
+            .tabItem {
+                Label(TabRouter.Tab.settings.title, systemImage: TabRouter.Tab.settings.icon)
+            }
+            .tag(TabRouter.Tab.settings)
+        }
+    }
 }
